@@ -14,7 +14,6 @@ outputs/
 .env
 
 # Finetune Data & Checkpoints
-finetune/dataset/
 finetune/output/
 
 # Merged Models

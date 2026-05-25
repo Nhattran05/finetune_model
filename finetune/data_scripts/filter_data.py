@@ -39,7 +39,7 @@ def filter_and_process_dataset(dataset_dir="finetune/dataset"):
         "text_invalid": 0
     }
 
-    with open(metadata_path, 'r', encoding='utf-8') as f:
+    with open(metadata_path, 'r', encoding='utf-8-sig') as f:
         lines = f.readlines()
 
     total_files = len(lines)
@@ -77,7 +77,7 @@ def filter_and_process_dataset(dataset_dir="finetune/dataset"):
 
         valid_samples.append(f"{filename}|{text}\n")
 
-    with open(cleaned_metadata_path, 'w', encoding='utf-8') as f:
+    with open(cleaned_metadata_path, 'w', encoding='utf-8-sig') as f:
         f.writelines(valid_samples)
         
     print(f"\n🦜 KẾT QUẢ LỌC DỮ LIỆU:")

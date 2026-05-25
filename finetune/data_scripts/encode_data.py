@@ -31,7 +31,7 @@ def encode_dataset(dataset_dir="finetune/dataset", max_samples=2000):
     lines_to_write = []
     skipped_count = 0
     
-    with open(metadata_path, 'r', encoding='utf-8') as f:
+    with open(metadata_path, 'r', encoding='utf-8-sig') as f:
         lines = f.readlines()
         
     # Shuffle ngẫu nhiên và lấy max_samples
@@ -84,7 +84,7 @@ def encode_dataset(dataset_dir="finetune/dataset", max_samples=2000):
             print(f"🦜 Lỗi xử lý file {filename}: {e}")
             skipped_count += 1
             
-    with open(output_path, 'w', encoding='utf-8') as f:
+    with open(output_path, 'w', encoding='utf-8-sig') as f:
         f.writelines(lines_to_write)
         
     print(f"\n🦜 Hoàn tất! Đã lưu file mã hóa tại: {output_path}")
@@ -92,9 +92,18 @@ def encode_dataset(dataset_dir="finetune/dataset", max_samples=2000):
     print(f"   - Số file lỗi/bỏ qua: {skipped_count}")
 
 if __name__ == "__main__":
+    import argparse
+    
     # Luôn xác định đường dẫn tương đương với thư mục gốc của project
     script_dir = os.path.dirname(os.path.abspath(__file__))
     project_root = os.path.dirname(os.path.dirname(script_dir))
-    target_dir = os.path.join(project_root, "finetune", "dataset")
+    default_target_dir = os.path.join(project_root, "finetune", "dataset")
     
-    encode_dataset(dataset_dir=target_dir)
+    parser = argparse.ArgumentParser(description="Encode custom audio dataset using NeuCodec.")
+    parser.add_argument("--dataset_dir", type=str, default=default_target_dir, help="Directory containing dataset files.")
+    parser.add_argument("--max_samples", type=int, default=10000, help="Maximum number of samples to process (default: 10000).")
+    
+    args = parser.parse_args()
+    
+    encode_dataset(dataset_dir=args.dataset_dir, max_samples=args.max_samples)
+
